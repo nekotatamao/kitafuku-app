@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>着た服手帳 サポート</title>
+<meta name="description" content="会う人ごとに、前回会ったときの服を出かける前にお知らせする iPhone・iPad アプリ「着た服手帳」のサポートページです。">
+<link rel="alternate" hreflang="en" href="en.html">
+<style>
+:root{--paper:#F6F8FC;--wash:#E3EBF8;--fill:#8FAADC;--ink:#2F4F8A;--text:#2D2926;--muted:#5F5852;--card:#FFFFFF;
+--stitch:rgba(47,79,138,.30);--dot:rgba(47,79,138,.10);--tagbg:#2F4F8A;--tagfg:#FFFFFF;--shadow:rgba(47,79,138,.45)}
+@media (prefers-color-scheme:dark){:root{--paper:#0E1422;--wash:#1B2740;--fill:#7C9BDA;--ink:#B4CBF2;--text:#ECEFF6;--muted:#AEB6C8;
+--card:#162033;--stitch:rgba(180,203,242,.30);--dot:rgba(180,203,242,.07);--tagbg:#B4CBF2;--tagfg:#0E1422;--shadow:rgba(0,0,0,.6)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--paper);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.7px);background-size:22px 22px;
+color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",sans-serif;
+font-size:16px;line-height:1.85}
+body.en{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
+a{color:var(--ink);text-underline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 18px 44px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:36px}
+.pill{display:inline-flex;align-items:center;padding:5px 15px;border-radius:999px;background:var(--card);color:var(--ink);
+text-decoration:none;font-size:14px;font-weight:700;border:1.5px dashed var(--stitch)}
+.hero{text-align:center;padding:22px 6px 4px}
+.logo{width:96px;height:96px;display:block;margin:0 auto;filter:drop-shadow(0 10px 18px var(--shadow))}
+.kicker{margin:16px 0 0;color:var(--ink);font-weight:800;letter-spacing:.12em;font-size:13px}
+h1{margin:0 0 8px;font-size:clamp(28px,7vw,40px);line-height:1.3;letter-spacing:.02em}
+.lead{margin:0 auto;max-width:32em;color:var(--muted)}
+.card{position:relative;background:var(--card);border-radius:22px;padding:34px 26px 22px;margin:34px 0 0;
+box-shadow:0 14px 34px -22px var(--shadow)}
+.card::before{content:"";position:absolute;inset:7px;border:1.5px dashed var(--stitch);border-radius:16px;pointer-events:none}
+.tag{position:absolute;top:-17px;left:22px;margin:0;padding:4px 18px 4px 30px;background:var(--tagbg);color:var(--tagfg);
+font-size:15px;line-height:1.6;font-weight:800;letter-spacing:.04em;border-radius:3px 9px 9px 3px;
+clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%)}
+.tag::before{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--card)}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{position:relative;padding:9px 0 9px 34px;border-bottom:1px dashed var(--stitch)}
+.checks li:last-child{border-bottom:0}
+.checks li::before{content:"";position:absolute;left:3px;top:17px;width:17px;height:17px;border-radius:50%;background:var(--wash);
+box-shadow:inset 0 0 0 2px var(--fill)}
+.checks li::after{content:"";position:absolute;left:8.5px;top:24px;width:3px;height:3px;border-radius:50%;background:var(--ink);
+box-shadow:4px 0 0 var(--ink)}
+body.en .checks li::before{top:15px}
+body.en .checks li::after{top:22px}
+.checks strong,.steps strong{display:block;color:var(--ink)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 14px 50px}
+.steps li:last-child{padding-bottom:4px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:36px;height:36px;border-radius:50%;background:var(--wash);
+color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--fill)}
+details{border-bottom:1px dashed var(--stitch)}
+details:last-of-type{border-bottom:0}
+summary{cursor:pointer;list-style:none;padding:11px 34px 11px 0;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;margin-top:-7px;
+border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+details p{margin:0 0 14px}
+details.flash summary{color:var(--ink)}
+.button{display:inline-block;margin:4px 0 6px;padding:11px 24px;border-radius:999px;background:var(--tagbg);color:var(--tagfg);
+font-weight:800;text-decoration:none;box-shadow:0 8px 18px -10px var(--shadow)}
+.note{color:var(--muted);font-size:14px}
+.policy h2:not(.tag){font-size:17px;line-height:1.5;margin:26px 0 8px;padding-left:12px;border-left:4px solid var(--fill)}
+.policy p{margin:0 0 12px}
+.date{color:var(--muted);font-size:14px;margin:0 0 10px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+footer nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:6px;font-size:14px}
+@media (max-width:480px){.card{padding:32px 18px 18px}.tag{left:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar"><span></span><a class="pill" href="en.html" lang="en" hreflang="en">English</a></div>
+<header class="hero">
+<svg class="logo" viewBox="0 0 120 120" role="img" aria-label="着た服手帳のアイコン">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C2EE"/><stop offset=".55" stop-color="#7C9BDA"/><stop offset="1" stop-color="#5674BD"/></linearGradient></defs>
+<rect width="120" height="120" rx="27" fill="url(#bg)"/>
+<g transform="rotate(-4.3 60 59)">
+<path d="M75 96h8v14l-4-3.4-4 3.4z" fill="#D9465E"/>
+<rect x="24" y="17.5" width="75" height="85" rx="6" fill="#E4DACB"/>
+<rect x="21.5" y="15" width="75" height="85" rx="6" fill="#FCF9F3"/>
+<path d="M27.5 15H36v85h-8.5a6 6 0 0 1-6-6V21a6 6 0 0 1 6-6z" fill="#2F4F8A"/>
+<path d="M31.5 20v75" stroke="#FCF9F3" stroke-width="1.2" stroke-dasharray="3 2.6" opacity=".75"/>
+<rect x="40" y="19.5" width="52.5" height="76" rx="4" fill="none" stroke="#CDBFA9" stroke-width="1.2" stroke-dasharray="3 2.6"/>
+<path d="M66 42v-3a3.8 3.8 0 1 0-3.8-3.8" fill="none" stroke="#4A4038" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M66 42 51 50M66 42l15 8" stroke="#4A4038" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M58.5 46.5 50 50.5 43.5 61l5.6 3.6 3.4-5V85h27V59.6l3.4 5 5.6-3.6L82 50.5l-8.5-4Q66 53 58.5 46.5z" fill="#243B6B"/>
+<path d="M58.5 46.5 66 55.5l7.5-9" fill="none" stroke="#FCF9F3" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M66 56v28" stroke="#FCF9F3" stroke-width=".9" stroke-dasharray="2 2" opacity=".55"/>
+<circle cx="66" cy="62" r="1.2" fill="#FCF9F3"/><circle cx="66" cy="70" r="1.2" fill="#FCF9F3"/><circle cx="66" cy="78" r="1.2" fill="#FCF9F3"/>
+</g></svg>
+<p class="kicker">サポート</p>
+<h1>着た服手帳</h1>
+<p class="lead">着た服と、会った人・その日の予定をいっしょに記録。次にその人と会う前に「前回会ったときの服」をお知らせして、同じ服のかぶりを防ぎます。</p>
+</header>
+<main>
+<section class="card">
+<h2 class="tag">できること</h2>
+<ul class="checks">
+<li><strong>前回の服のお知らせ</strong>前日の夜・当日の朝・両方から選べます。「みさきさんと前回（10/12）会ったときの服：ネイビーのシャツ＋グレーのパンツ」のようにお知らせします。</li>
+<li><strong>かぶりチェック</strong>記録を保存する前に、前回と同じ服を知らせます。小物をのぞいて2点以上（ワンピースは1点でも）同じなら警告、1点なら注意です。</li>
+<li><strong>かんたん記録</strong>服をえらぶか、全身の写真を1枚撮るだけ。日付は自動で入ります。毎日の記録のお知らせもあります。</li>
+<li><strong>予定と相手</strong>カレンダーの予定（読み取りだけ）か、アプリで作った予定に相手を付けられます。相手は連絡先からえらぶか、名前を入れるだけです。</li>
+<li><strong>クローゼット</strong>服の写真は端末の中で背景を消して登録。種類と色で整理でき、着た回数もわかります。</li>
+<li><strong>ふり返りと提案</strong>月のカレンダー、服ごと・相手ごとの履歴、よく着る服としばらく着ていない服の集計、その人にまだ見せていない組み合わせの提案。</li>
+<li><strong>そのほか</strong>ウィジェット、Siri とショートカット、iCloud 同期、バックアップ、Face ID のロック、やわらかとサイバーの2つのデザイン × 9色、日本語と英語。</li>
+</ul>
+</section>
+<section class="card">
+<h2 class="tag">はじめかた</h2>
+<ol class="steps">
+<li><strong>服を登録する</strong>「クローゼット」の「+」から、服を撮るか写真をえらびます。写真なしで、絵のアイコンにもできます。</li>
+<li><strong>相手を登録する</strong>「相手」の「相手を追加」から、連絡先でえらぶか名前を入れます。</li>
+<li><strong>今日の服を記録する</strong>「今日」の「今日の服を記録」で、着た服と会った人をえらんで保存します。</li>
+<li><strong>予定を入れる</strong>カレンダーの予定か「予定を追加」で次の予定に相手を付けると、前回の服が予定のカードとお知らせに出ます。</li>
+</ol>
+</section>
+<section class="card">
+<h2 class="tag">よくある質問</h2>
+<details><summary>写真や記録はどこかに送られますか</summary><p>送られません。服の写真・記録・相手の情報は、端末の中と、iCloud 同期をオンにしたときのご自身の iCloud だけに保存します。開発者のサーバーはなく、開発者が写真や記録を見たり受け取ったりすることはありません。服の写真の背景を消す処理も、端末の中で行います。</p></details>
+<details><summary>カレンダーへのアクセスは必要ですか</summary><p>なくても使えます。許可すると、今日から14日先までの予定を読み取り、予定の名前や参加者から会う相手を見つけます。カレンダーを書き換えることはありません。許可しない場合は、「予定を追加」でアプリの中に予定を作れます。</p><p>あとから iOS の「設定」→「アプリ」→「着た服手帳」→「カレンダー」で変えられます。</p></details>
+<details><summary>連絡先から相手をえらんでも、許可を求められないのはなぜ</summary><p>iOS の連絡先ピッカーを使っているためです。アプリが受け取るのは、えらんだ1人の名前と、その連絡先を見分けるための ID だけで、連絡先の一覧を読むことはありません。</p></details>
+<details><summary>予定に相手が自動で入らない</summary><p>予定の名前（「みさきとランチ」など）や参加者の名前に、相手の名前か「別の呼び方」が含まれていると、自動で入ります。相手の画面の「…」→「編集」で、あだ名や名字などの別の呼び方を足してください。予定のカードの「相手を変える」から、手でえらぶこともできます。</p></details>
+<details><summary>毎日会う職場の人たちとも、かぶりを見たい</summary><p>相手を同じグループに入れて「まとめて判定」にすると、グループのだれかと会ったときの服も「前回」として見ます。家族など、かぶりを気にしない相手は、相手の編集で「かぶりを判定しない」にできます。</p></details>
+<details><summary>お知らせが来ない</summary><p>アプリの「設定」→「お知らせ」で、お知らせのタイミングを選んでいるか確かめてください。iOS の「設定」→「通知」で、着た服手帳の通知がオンになっているかも確かめてください。前回の服のお知らせは、相手を付けた予定があり、その相手との前回の記録があるときに届きます。</p></details>
+<details><summary>背景がきれいに消えない</summary><p>服を無地の床に置くか無地の壁にかけて、服の全体が写るように撮ると、きれいに消えやすくなります。うまくいかないときは、服の登録で「背景を消す」をオフにして元の写真のまま使うか、写真なしの絵で登録できます。</p></details>
+<details><summary>iPhone と iPad で同じ記録を見たい</summary><p>同じ Apple アカウントでサインインし、アプリの「設定」→「iCloud とバックアップ」で「iCloud で同期」をオンにしてください。服の写真も同期されます。</p></details>
+<details><summary>機種変更のときは</summary><p>iCloud 同期をオンにしておけば、新しい端末でも同じ記録が見られます。「設定」→「iCloud とバックアップ」→「バックアップを書き出す」で、服の写真と記録を1つの zip にまとめて保存することもできます。「バックアップを読み込む」では、まだないものだけを足します。</p></details>
+<details><summary>広告を消したい・機種変更で戻したい</summary><p>「設定」→「広告を削除」から購入できます（500円・買い切り）。同じ Apple アカウントの新しい端末では、同じ画面の「購入を復元」で戻せます。全画面の広告は、記録の保存のあとなどの区切りで、ときどきだけ出ます。</p></details>
+<details><summary>データを消したい</summary><p>服・記録・相手は、それぞれの画面からいつでも消せます。本アプリを削除すると、端末の中のデータは消えます。iCloud に残った分は、iOS の「設定」→ あなたの名前 →「iCloud」→「アカウントのストレージを管理」から消せます。</p></details>
+<details id="report-ad"><summary>不適切な広告を見かけたら</summary><p>広告の隅にある ⓘ（AdChoices）のマークから、広告を出している Google に報告できます。下の「お問い合わせ」から、見かけた日時と広告の内容を知らせていただくこともできます。アプリの「設定」→「不適切な広告を報告」から、このページを開けます。</p></details>
+</section>
+<section class="card" id="contact">
+<h2 class="tag">お問い合わせ</h2>
+<p>ご質問や不具合のご報告は、お問い合わせフォームからお送りください。お使いの機種と iOS のバージョン、起きたことを書いていただけると助かります。</p>
+<a class="button" href="https://forms.gle/fGAmbeLDpshgbAM8A">お問い合わせフォーム</a>
+</section>
+</main>
+<footer>
+<nav><a href="privacy.html">プライバシーポリシー</a><a href="en.html" lang="en" hreflang="en">English</a></nav>
+<div>© 2026 Susumu Yamanaka · 運営 nekotatamao</div>
+</footer>
+</div>
+<script>
+(function(){function open(){var id=decodeURIComponent(location.hash.slice(1));var d=id&&document.getElementById(id);
+if(d&&d.tagName==="DETAILS"){d.open=true;d.classList.add("flash");d.scrollIntoView({block:"start"});}}
+window.addEventListener("hashchange",open);open();})();
+</script></body>
+</html>

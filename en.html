@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Outfit Diary Support</title>
+<meta name="description" content="Support for Outfit Diary, the iPhone and iPad app that reminds you what you wore the last time you met each person.">
+<link rel="alternate" hreflang="ja" href="./">
+<style>
+:root{--paper:#F6F8FC;--wash:#E3EBF8;--fill:#8FAADC;--ink:#2F4F8A;--text:#2D2926;--muted:#5F5852;--card:#FFFFFF;
+--stitch:rgba(47,79,138,.30);--dot:rgba(47,79,138,.10);--tagbg:#2F4F8A;--tagfg:#FFFFFF;--shadow:rgba(47,79,138,.45)}
+@media (prefers-color-scheme:dark){:root{--paper:#0E1422;--wash:#1B2740;--fill:#7C9BDA;--ink:#B4CBF2;--text:#ECEFF6;--muted:#AEB6C8;
+--card:#162033;--stitch:rgba(180,203,242,.30);--dot:rgba(180,203,242,.07);--tagbg:#B4CBF2;--tagfg:#0E1422;--shadow:rgba(0,0,0,.6)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--paper);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.7px);background-size:22px 22px;
+color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",sans-serif;
+font-size:16px;line-height:1.85}
+body.en{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
+a{color:var(--ink);text-underline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 18px 44px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:36px}
+.pill{display:inline-flex;align-items:center;padding:5px 15px;border-radius:999px;background:var(--card);color:var(--ink);
+text-decoration:none;font-size:14px;font-weight:700;border:1.5px dashed var(--stitch)}
+.hero{text-align:center;padding:22px 6px 4px}
+.logo{width:96px;height:96px;display:block;margin:0 auto;filter:drop-shadow(0 10px 18px var(--shadow))}
+.kicker{margin:16px 0 0;color:var(--ink);font-weight:800;letter-spacing:.12em;font-size:13px}
+h1{margin:0 0 8px;font-size:clamp(28px,7vw,40px);line-height:1.3;letter-spacing:.02em}
+.lead{margin:0 auto;max-width:32em;color:var(--muted)}
+.card{position:relative;background:var(--card);border-radius:22px;padding:34px 26px 22px;margin:34px 0 0;
+box-shadow:0 14px 34px -22px var(--shadow)}
+.card::before{content:"";position:absolute;inset:7px;border:1.5px dashed var(--stitch);border-radius:16px;pointer-events:none}
+.tag{position:absolute;top:-17px;left:22px;margin:0;padding:4px 18px 4px 30px;background:var(--tagbg);color:var(--tagfg);
+font-size:15px;line-height:1.6;font-weight:800;letter-spacing:.04em;border-radius:3px 9px 9px 3px;
+clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%)}
+.tag::before{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--card)}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{position:relative;padding:9px 0 9px 34px;border-bottom:1px dashed var(--stitch)}
+.checks li:last-child{border-bottom:0}
+.checks li::before{content:"";position:absolute;left:3px;top:17px;width:17px;height:17px;border-radius:50%;background:var(--wash);
+box-shadow:inset 0 0 0 2px var(--fill)}
+.checks li::after{content:"";position:absolute;left:8.5px;top:24px;width:3px;height:3px;border-radius:50%;background:var(--ink);
+box-shadow:4px 0 0 var(--ink)}
+body.en .checks li::before{top:15px}
+body.en .checks li::after{top:22px}
+.checks strong,.steps strong{display:block;color:var(--ink)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 14px 50px}
+.steps li:last-child{padding-bottom:4px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:36px;height:36px;border-radius:50%;background:var(--wash);
+color:var(--ink);font-weight:800;display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--fill)}
+details{border-bottom:1px dashed var(--stitch)}
+details:last-of-type{border-bottom:0}
+summary{cursor:pointer;list-style:none;padding:11px 34px 11px 0;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;margin-top:-7px;
+border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+details p{margin:0 0 14px}
+details.flash summary{color:var(--ink)}
+.button{display:inline-block;margin:4px 0 6px;padding:11px 24px;border-radius:999px;background:var(--tagbg);color:var(--tagfg);
+font-weight:800;text-decoration:none;box-shadow:0 8px 18px -10px var(--shadow)}
+.note{color:var(--muted);font-size:14px}
+.policy h2:not(.tag){font-size:17px;line-height:1.5;margin:26px 0 8px;padding-left:12px;border-left:4px solid var(--fill)}
+.policy p{margin:0 0 12px}
+.date{color:var(--muted);font-size:14px;margin:0 0 10px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+footer nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:6px;font-size:14px}
+@media (max-width:480px){.card{padding:32px 18px 18px}.tag{left:14px}}
+</style>
+</head>
+<body class="en">
+<div class="wrap">
+<div class="bar"><span></span><a class="pill" href="./" lang="ja" hreflang="ja">日本語</a></div>
+<header class="hero">
+<svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Outfit Diary icon">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C2EE"/><stop offset=".55" stop-color="#7C9BDA"/><stop offset="1" stop-color="#5674BD"/></linearGradient></defs>
+<rect width="120" height="120" rx="27" fill="url(#bg)"/>
+<g transform="rotate(-4.3 60 59)">
+<path d="M75 96h8v14l-4-3.4-4 3.4z" fill="#D9465E"/>
+<rect x="24" y="17.5" width="75" height="85" rx="6" fill="#E4DACB"/>
+<rect x="21.5" y="15" width="75" height="85" rx="6" fill="#FCF9F3"/>
+<path d="M27.5 15H36v85h-8.5a6 6 0 0 1-6-6V21a6 6 0 0 1 6-6z" fill="#2F4F8A"/>
+<path d="M31.5 20v75" stroke="#FCF9F3" stroke-width="1.2" stroke-dasharray="3 2.6" opacity=".75"/>
+<rect x="40" y="19.5" width="52.5" height="76" rx="4" fill="none" stroke="#CDBFA9" stroke-width="1.2" stroke-dasharray="3 2.6"/>
+<path d="M66 42v-3a3.8 3.8 0 1 0-3.8-3.8" fill="none" stroke="#4A4038" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M66 42 51 50M66 42l15 8" stroke="#4A4038" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M58.5 46.5 50 50.5 43.5 61l5.6 3.6 3.4-5V85h27V59.6l3.4 5 5.6-3.6L82 50.5l-8.5-4Q66 53 58.5 46.5z" fill="#243B6B"/>
+<path d="M58.5 46.5 66 55.5l7.5-9" fill="none" stroke="#FCF9F3" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M66 56v28" stroke="#FCF9F3" stroke-width=".9" stroke-dasharray="2 2" opacity=".55"/>
+<circle cx="66" cy="62" r="1.2" fill="#FCF9F3"/><circle cx="66" cy="70" r="1.2" fill="#FCF9F3"/><circle cx="66" cy="78" r="1.2" fill="#FCF9F3"/>
+</g></svg>
+<p class="kicker">SUPPORT</p>
+<h1>Outfit Diary</h1>
+<p class="lead">Log what you wore with the people you met and your plans that day. Before you see someone again, Outfit Diary reminds you what you wore last time, so you never repeat a look by accident.</p>
+</header>
+<main>
+<section class="card">
+<h2 class="tag">Features</h2>
+<ul class="checks">
+<li><strong>Last-outfit reminders</strong>The night before, that morning, or both, like “Last time you met Emma (Oct 12): Navy shirt + Gray trousers”.</li>
+<li><strong>Repeat check</strong>Before you save, you’re told when your outfit matches last time: a warning for 2 or more pieces (not counting accessories) or the same dress, and a gentler note for 1 piece.</li>
+<li><strong>Quick logging</strong>Pick your clothes or take one full-body photo. The date is filled in for you, and an optional daily reminder helps you keep it up.</li>
+<li><strong>Plans and people</strong>Add people to calendar events (read-only) or to plans you make in the app. Pick people from Contacts or just type a name.</li>
+<li><strong>Closet</strong>Backgrounds are removed from clothing photos on your device. Sort by type and color and see how often you wear each item.</li>
+<li><strong>Look back and get ideas</strong>A monthly calendar, history for each item and person, your most-worn and long-unworn clothes, and combos a person hasn’t seen yet.</li>
+<li><strong>And more</strong>Widgets, Siri and Shortcuts, iCloud sync, backups, Face ID lock, two designs (Soft and Cyber) in 9 colors, and English and Japanese.</li>
+</ul>
+</section>
+<section class="card">
+<h2 class="tag">Getting started</h2>
+<ol class="steps">
+<li><strong>Add clothes</strong>In Closet, tap “+” and take or choose a photo. You can also skip the photo and use a drawn icon.</li>
+<li><strong>Add people</strong>In People, tap “Add Person” and pick someone from Contacts or type a name.</li>
+<li><strong>Record today’s outfit</strong>In Today, tap “Record Today’s Outfit”, pick what you wore and who you met, and save.</li>
+<li><strong>Add plans</strong>Add people to a calendar event or use “Add Plan”. What you wore last time with them appears on the plan card and in the reminder.</li>
+</ol>
+</section>
+<section class="card">
+<h2 class="tag">FAQ</h2>
+<details><summary>Are my photos or records sent anywhere?</summary><p>No. Your clothing photos, records and people are stored only on your device and, if you turn on iCloud sync, in your own iCloud. There is no developer server, and the developer never sees or receives your photos or records. Backgrounds are also removed on your device.</p></details>
+<details><summary>Do I need to allow calendar access?</summary><p>No. If you allow it, the app reads events from today through the next 14 days and finds the people you’re meeting from event titles and attendees. It never changes your calendar. Without calendar access, you can add plans in the app with “Add Plan”.</p><p>You can change this later in the Settings app &gt; Apps &gt; Outfit Diary &gt; Calendars.</p></details>
+<details><summary>Why doesn’t the app ask for Contacts permission?</summary><p>It uses the iOS contact picker. The app only receives the name of the one contact you choose and an identifier for that contact. It never reads your contact list.</p></details>
+<details><summary>People aren’t added to my plans automatically</summary><p>People are added when an event title (like “Lunch with Emma”) or an attendee includes their name or one of their Other Names. On the person’s page, tap “…” &gt; “Edit” and add nicknames or last names under “Other Names”. You can also pick people yourself with “Change People” on the plan card.</p></details>
+<details><summary>I see my coworkers every day. Can I check repeats for the whole team?</summary><p>Put them in the same group and turn on “Check as a Group”. Outfits worn with anyone in the group then count as “last time”. For family and anyone else you don’t need to check, turn on “Don’t Check Repeats” when editing that person.</p></details>
+<details><summary>I don’t get reminders</summary><p>In the app, check Settings &gt; Notifications and choose when to be reminded. Also make sure notifications for Outfit Diary are on in the Settings app &gt; Notifications. A last-outfit reminder is sent when a plan has people and you have an earlier record with them.</p></details>
+<details><summary>The background isn’t removed cleanly</summary><p>Lay the item on a plain floor or hang it against a plain wall, with the whole item in the frame. If it still doesn’t look right, turn off “Remove Background” to keep the original photo, or add the item with a drawn icon.</p></details>
+<details><summary>I want the same records on my iPhone and iPad</summary><p>Sign in with the same Apple Account on both and turn on “Sync with iCloud” in Settings &gt; iCloud &amp; Backup. Clothing photos are synced too.</p></details>
+<details><summary>I’m switching to a new device</summary><p>With iCloud sync on, your records appear on the new device. You can also use Settings &gt; iCloud &amp; Backup &gt; “Export Backup” to save your photos and records as one zip file. “Import Backup” adds only what isn’t there yet.</p></details>
+<details><summary>Removing ads or restoring the purchase</summary><p>Buy “Remove Ads” in Settings (a one-time purchase). On a new device signed in to the same Apple Account, tap “Restore Purchase” on the same screen. Full-screen ads appear only now and then, at natural breaks such as after saving a record.</p></details>
+<details><summary>Deleting data</summary><p>You can delete clothes, records and people anytime from their screens. Deleting the app removes the data on your device. To delete data left in iCloud, go to the Settings app &gt; your name &gt; iCloud &gt; Manage Account Storage.</p></details>
+<details id="report-ad"><summary>I saw an inappropriate ad</summary><p>Tap the ⓘ (AdChoices) mark in the corner of the ad to report it to Google, which serves the ads. You can also tell us when you saw it and what it showed through the contact form below. In the app, Settings &gt; “Report an Inappropriate Ad” opens this page.</p></details>
+</section>
+<section class="card" id="contact">
+<h2 class="tag">Contact</h2>
+<p>For questions or bug reports, please use the contact form. It helps to include your device model, iOS version and what happened.</p>
+<a class="button" href="https://forms.gle/fGAmbeLDpshgbAM8A">Contact Form</a>
+</section>
+</main>
+<footer>
+<nav><a href="privacy-en.html">Privacy Policy</a><a href="./" lang="ja" hreflang="ja">日本語</a></nav>
+<div>© 2026 Susumu Yamanaka · Published by nekotatamao</div>
+</footer>
+</div>
+<script>
+(function(){function open(){var id=decodeURIComponent(location.hash.slice(1));var d=id&&document.getElementById(id);
+if(d&&d.tagName==="DETAILS"){d.open=true;d.classList.add("flash");d.scrollIntoView({block:"start"});}}
+window.addEventListener("hashchange",open);open();})();
+</script></body>
+</html>
